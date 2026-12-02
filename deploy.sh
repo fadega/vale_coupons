@@ -4,20 +4,27 @@
 set -euo pipefail
 
 HOST="${DEPLOY_HOST:-hetzner-server}"
-DIR="${DEPLOY_DIR:-/opt/vale-coupons}"
+DIR="${DEPLOY_DIR:-}"
 URL="${DEPLOY_URL:-https://vale.akiliapps.com/healthz}"
 cd "$(dirname "$0")"
+
+# Deploy into the folder the running container was started from, so the .env and data are found
+if [ -z "$DIR" ]; then
+  DIR="$(ssh "$HOST" "docker inspect vale-coupons --format '{{ index .Config.Labels \"com.docker.compose.project.working_dir\" }}'" 2>/dev/null || true)"
+  [ -n "$DIR" ] || { echo "Could not find the running vale-coupons container. Set DEPLOY_DIR=/opt/<folder> and run again."; exit 1; }
+fi
+echo "Deploying to $HOST:$DIR"
 
 # Run the tests first so a broken version never goes live
 python3 -W ignore -m unittest discover -s tests >/dev/null 2>&1 || { echo "Tests failed. Not deploying."; exit 1; }
 
 PKG="/tmp/vale-deploy-$$.tgz"
-COPYFILE_DISABLE=1 tar --exclude='.env' --exclude='.git' --exclude='data' --exclude='__pycache__' --exclude='*.db*' -czf "$PKG" .
+COPYFILE_DISABLE=1 tar --no-xattrs --exclude='.env' --exclude='.git' --exclude='data' --exclude='__pycache__' --exclude='*.db*' -czf "$PKG" .
 scp -q "$PKG" "$HOST:/tmp/vale-deploy.tgz"
 rm -f "$PKG"
 
 ssh -t "$HOST" "set -e
-  sudo mkdir -p '$DIR'
+  test -f '$DIR/.env' || { echo 'No .env in $DIR. Wrong folder? Nothing was changed.'; exit 1; }
   sudo tar -xzf /tmp/vale-deploy.tgz -C '$DIR' --no-same-owner --no-same-permissions
   sudo chmod -R a+rX '$DIR'
   rm -f /tmp/vale-deploy.tgz
