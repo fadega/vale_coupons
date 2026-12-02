@@ -1,0 +1,6 @@
+.env
+data/
+tests/
+*.db
+__pycache__/
+README.md

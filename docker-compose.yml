@@ -1,0 +1,13 @@
+services:
+  vale-coupons:
+    build: .
+    container_name: vale-coupons
+    restart: unless-stopped
+    env_file: .env            # copy .env.example to .env and set the two PINs
+    ports:
+      - "127.0.0.1:8087:8080" # only reachable from this server; nginx or Coolify proxies to it
+    volumes:
+      - vale_data:/data       # the SQLite database
+
+volumes:
+  vale_data:

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALE Community 20 Redeem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a2a23; --bg2:#0e3a30; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.16);
+  --cream:#f4efe4; --muted:#b9cbc4; --teal:#2f9a88; --teal-d:#23796b; --copper:#d9a088;
+  --ok:#7be0b0; --warn:#f2c66d; --bad:#ff9a8a; --info:#9cc8ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--cream); background:radial-gradient(1200px 700px at 80% -10%,#14584a 0%,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));
+  background-attachment:fixed; font-size:17px; line-height:1.45;
+}
+.wrap{max-width:900px;margin:0 auto;padding:18px 18px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand .v{font-family:'Instrument Serif',Georgia,serif;font-size:56px;letter-spacing:.02em;line-height:1}
+.brand .s{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.title{font-family:'Instrument Serif',Georgia,serif;font-size:30px}
+.title em{color:var(--copper)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);background:rgba(0,0,0,.18)}
+.banner{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:14px;background:rgba(0,0,0,.18)}
+.banner.warn{border-color:rgba(242,198,109,.6);color:var(--warn)}
+.banner.good{border-color:rgba(123,224,176,.45);color:var(--ok)}
+nav{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}
+nav button{font:inherit;font-weight:700;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--teal);border-color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 6px}
+input,select,textarea{font:inherit;color:var(--cream);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-height:50px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #8fe0d0;outline-offset:2px}
+input.big{font-size:30px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;padding:16px 18px;min-height:64px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 220px}
+.row>.fit{flex:0 0 auto}
+.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:14px 26px;min-height:52px;cursor:pointer;color:#fff;background:var(--teal)}
+.btn:hover{background:var(--teal-d)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--cream)}
+.btn.danger{background:#a4473a}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.status{display:flex;gap:14px;align-items:flex-start}
+.status .ic{font-size:34px;line-height:1;width:44px;text-align:center}
+.status h2{margin:0 0 4px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px}
+.status.ok{border-left:8px solid var(--ok)} .status.ok h2{color:var(--ok)}
+.status.warn{border-left:8px solid var(--warn)} .status.warn h2{color:var(--warn)}
+.status.bad{border-left:8px solid var(--bad)} .status.bad h2{color:var(--bad)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:10px 0 0;font-size:16px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.amount{font-family:'Instrument Serif',Georgia,serif;font-size:64px;line-height:1;color:var(--ok)}
+.sub{color:var(--muted);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;font-weight:700;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:rgba(47,154,136,.35);border-color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+td.code{font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid var(--line)}
+.tag.sent{color:var(--info);border-color:var(--info)} .tag.redeemed{color:var(--ok);border-color:var(--ok)} .tag.unsent{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-family:'Instrument Serif',Georgia,serif;font-size:38px;font-weight:400;line-height:1.1}
+.stat span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal .box{background:#0f3a30;border:1px solid var(--line);border-radius:20px;padding:22px;max-width:520px;width:100%}
+.hide{display:none!important}
+textarea{min-height:140px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.err{color:var(--bad);font-weight:700;margin-top:8px}
+@media (max-width:560px){input.big{font-size:22px;letter-spacing:.03em}.brand .v{font-size:44px}.kv{grid-template-columns:1fr}.amount{font-size:52px}}
+
+.printOnly{display:none}
+td.selcol,th.selcol{width:34px;padding-right:0}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;padding:0;accent-color:var(--teal)}
+.bulkbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px;margin-bottom:12px;border:1px solid var(--teal);border-radius:14px;background:rgba(47,154,136,.18)}
+.inline{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input.small{width:84px;min-height:40px;padding:8px 10px}
+.okmsg{color:var(--ok);font-weight:700;margin-top:8px}
+@media print{
+  body{background:#fff!important;color:#000;font-size:12pt}
+  .wrap{max-width:none;padding:0}
+  header,nav,#modeBanner,.noPrint,.stats,.modal,#v-redeem,#v-log,#v-backup,#v-login{display:none!important}
+  .printOnly{display:block!important;margin:0 0 10px;color:#000}
+  .card{background:none;border:0;padding:0;margin:0}
+  table{color:#000;font-size:11pt}
+  th{color:#000;border-bottom:2px solid #000}
+  td{border-bottom:1px solid #999}
+  .tag,.tag.sent,.tag.redeemed,.tag.unsent{border:0;color:#000!important;padding:0;font-weight:700}
+  tr{break-inside:avoid}
+}
+.login{max-width:440px;margin:40px auto}
+.linkbtn{font:inherit;font-size:14px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px}
+input.pin{font-size:28px;letter-spacing:.3em;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="v">VALE</span><span class="s">Italian Gelato &amp; Coffee</span></div>
+    <div class="title">Community <em id="pct">20%</em> coupons</div>
+  </header>
+
+  <section id="v-login" class="hide">
+    <div class="card login">
+      <label for="pin">Staff PIN</label>
+      <input id="pin" class="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-describedby="pinMsg">
+      <div style="margin-top:14px"><button id="loginBtn" class="btn" style="width:100%">Sign in</button></div>
+      <div id="pinMsg" class="err" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div id="app" class="hide">
+    <div id="modeBanner" class="banner good">Connected.</div>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="t-redeem" aria-selected="true">Redeem</button>
+      <button role="tab" id="t-codes" aria-selected="false" class="ownerOnly">Codes</button>
+      <button role="tab" id="t-log" aria-selected="false" class="ownerOnly">Redeemed</button>
+      <button role="tab" id="t-backup" aria-selected="false" class="ownerOnly">Settings</button>
+      <button class="linkbtn" id="signout" style="margin-left:auto">Sign out</button>
+    </nav>
+
+    <section id="v-redeem">
+      <div class="card">
+        <label for="code">Coupon code</label>
+        <div class="row">
+          <input id="code" class="big" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VALE20-001-XXX" aria-describedby="codeHelp">
+          <button id="checkBtn" class="btn fit">Check code</button>
+        </div>
+        <div id="codeHelp" class="sub" style="margin-top:8px">Type the code or scan it, then press Enter. Dashes and spaces do not matter.</div>
+      </div>
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section id="v-codes" class="hide">
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <div id="printHead" class="printOnly"></div>
+        <div class="row noPrint"><div><label for="search">Search code or name</label><input id="search" placeholder="Search"></div></div>
+        <div class="chips noPrint" id="chips" style="margin-top:12px"></div>
+        <div class="inline noPrint" style="margin-bottom:12px">
+          <label for="nextN" style="margin:0">Hand out a batch</label>
+          <input id="nextN" class="small" type="number" min="1" max="50" value="10" inputmode="numeric">
+          <button class="chip" id="pickNext">Select next not given out</button>
+          <button class="chip" id="printBtn" style="margin-left:auto">Print list</button>
+        </div>
+        <div id="bulkBar" class="bulkbar noPrint hide"></div>
+        <div style="overflow-x:auto"><table id="codeTable"><thead><tr><th class="selcol noPrint"><input type="checkbox" id="selAll" aria-label="Select all shown"></th><th>Code</th><th>Status</th><th>Given to</th><th class="noPrint"></th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="v-log" class="hide">
+      <div class="card">
+        <div style="overflow-x:auto"><table id="logTable"><thead><tr><th>When</th><th>Code</th><th>Cashier</th><th>Bill</th><th>Discount</th><th></th></tr></thead><tbody></tbody></table></div>
+        <div id="logEmpty" class="sub">No coupons redeemed yet.</div>
+      </div>
+    </section>
+
+    <section id="v-backup" class="hide">
+      <div class="card">
+        <h3 style="margin-top:0">Tracker export</h3>
+        <p class="sub">Copies every code with who it was given to and whether it was used. Paste into a spreadsheet or email it to yourself.</p>
+        <button class="btn" id="copyCsv">Copy tracker (CSV)</button>
+        <span id="copyMsg" class="sub" style="margin-left:10px"></span>
+        <textarea id="csvBox" readonly style="margin-top:12px"></textarea>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Backups</h3>
+        <p class="sub" id="backupInfo">Loading.</p>
+        <p class="sub">The server keeps a copy of all records every few hours. Those copies live on the same server, so download one now and then and keep it somewhere safe.</p>
+        <button class="btn" id="dlBackup">Download backup</button>
+        <span id="dlMsg" class="sub" style="margin-left:10px"></span>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Cashier names</h3>
+        <p class="sub">One name per line. When this list has names, the Redeem screen shows a dropdown with only these names. Leave it empty to let staff type any name.</p>
+        <textarea id="cashierBox" style="font-family:inherit;font-size:16px;min-height:120px" placeholder="Sam&#10;Priya"></textarea>
+        <div style="margin-top:12px"><button class="btn" id="saveCashiers">Save names</button> <span id="cashierMsg" class="sub"></span></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Change a PIN</h3>
+        <p class="sub">Changing the staff PIN signs every staff device out. They sign in again with the new PIN. If you forget the owner PIN, the PINs in the server settings file can be restored from the server.</p>
+        <div class="row">
+          <div><label for="pinWhich">Which PIN</label><select id="pinWhich"><option value="staff">Staff PIN</option><option value="owner">Owner PIN</option></select></div>
+          <div><label for="pinCur">Your current owner PIN</label><input id="pinCur" type="password" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div><label for="pinNew">New PIN</label><input id="pinNew" type="password" inputmode="numeric" autocomplete="new-password"></div>
+          <div><label for="pinNew2">New PIN again</label><input id="pinNew2" type="password" inputmode="numeric" autocomplete="new-password"></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn" id="changePin">Change PIN</button></div>
+        <div id="pinChangeMsg" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Offer rules</h3>
+        <p id="rules" class="sub"></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="modal" class="modal hide" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+
+<script>
+"use strict";
+let CONFIG = {percent: 20, start: "", expiry: "", terms: "", tz: "America/Edmonton"};
+let token = null, role = null;
+
+/* ---------- helpers ---------- */
+const money = cents => new Intl.NumberFormat("en-CA", {style: "currency", currency: "CAD"}).format(cents / 100);
+const $ = id => document.getElementById(id);
+const dtFmt = () => new Intl.DateTimeFormat("en-CA", {timeZone: CONFIG.tz, dateStyle: "medium", timeStyle: "short"});
+const fmtDT = iso => iso ? dtFmt().format(new Date(iso)) : "";
+const todayStr = () => new Intl.DateTimeFormat("en-CA", {timeZone: CONFIG.tz}).format(new Date());
+const uid = () => (self.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, "") : String(Date.now()) + Math.random().toString(16).slice(2);
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+function parseMoneyToCents(s) {
+  const t = String(s || "").replace(/[$,\s]/g, "");
+  if (!/^\d+(\.\d{1,2})?$/.test(t)) return null;
+  const c = Math.round(parseFloat(t) * 100);
+  return c > 0 && c <= 10000000 ? c : null;
+}
+const discountCents = bill => Math.floor((bill * CONFIG.percent + 50) / 100);   // preview only; the server decides
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+/* ---------- api ---------- */
+class AuthError extends Error {}
+async function api(path, body, method) {
+  const opts = {method: method || (body === undefined ? "GET" : "POST"), headers: {}};
+  if (token) opts.headers["Authorization"] = "Bearer " + token;
+  if (body !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+  let res;
+  try { res = await fetch(path, opts); } catch (e) { setNet(false); throw new Error("Cannot reach the server."); }
+  setNet(true);
+  if (res.status === 401 && path !== "/api/login" && path !== "/api/pins") { signOut("Your session ended. Sign in again."); throw new AuthError("session"); }
+  const type = res.headers.get("content-type") || "";
+  const data = type.includes("json") ? await res.json() : await res.text();
+  if (res.status === 429) throw new Error("Too many tries. Wait a few minutes.");
+  if (!res.ok) { const e = new Error((data && data.error) || "Server error"); e.status = res.status; e.data = data; throw e; }
+  return data;
+}
+let netOk = true;
+function setNet(ok) {
+  if (ok === netOk) return; netOk = ok;
+  const b = $("modeBanner");
+  b.className = "banner " + (ok ? "good" : "warn");
+  b.textContent = ok ? "Connected." : "Cannot reach the server. Do not give any discount until this clears.";
+}
+
+/* ---------- login ---------- */
+function showLogin(msg) {
+  $("app").classList.add("hide"); $("v-login").classList.remove("hide");
+  $("pinMsg").textContent = msg || ""; $("pin").value = ""; $("pin").focus();
+}
+function signOut(msg) { token = null; role = null; lsDel("vale20_token"); showLogin(msg); }
+async function signIn() {
+  const pin = $("pin").value.trim(); if (!pin) return;
+  $("loginBtn").disabled = true; $("pinMsg").textContent = "";
+  try {
+    const r = await api("/api/login", {pin});
+    token = r.token; role = r.role; lsSet("vale20_token", token);
+    startApp();
+  } catch (e) {
+    $("pinMsg").textContent = e.status === 401 ? "That PIN is not right." : (e.message || "Could not sign in.");
+  } finally { $("loginBtn").disabled = false; }
+}
+$("loginBtn").addEventListener("click", signIn);
+$("pin").addEventListener("keydown", e => { if (e.key === "Enter") signIn(); });
+$("signout").addEventListener("click", () => signOut());
+
+function roleFromToken(t) { try { return JSON.parse(atob(t.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))).role; } catch (e) { return null; } }
+function startApp() {
+  $("v-login").classList.add("hide"); $("app").classList.remove("hide");
+  document.querySelectorAll(".ownerOnly").forEach(e => e.classList.toggle("hide", role !== "owner"));
+  showTab("redeem");
+}
+
+/* ---------- tabs ---------- */
+let currentTab = "redeem";
+function showTab(t) {
+  currentTab = t;
+  for (const k of ["redeem", "codes", "log", "backup"]) {
+    $("v-" + k).classList.toggle("hide", k !== t);
+    $("t-" + k).setAttribute("aria-selected", k === t ? "true" : "false");
+  }
+  if (t === "codes") loadCodes(); if (t === "log") loadLog(); if (t === "backup") loadExport();
+  if (t === "redeem") $("code").focus();
+}
+for (const k of ["redeem", "codes", "log", "backup"]) $("t-" + k).addEventListener("click", () => showTab(k));
+
+/* ---------- redeem ---------- */
+function statusCard(kind, icon, title, lines, extra) {
+  const dl = h("dl", {class: "kv"});
+  for (const [k, v] of lines) { dl.append(h("dt", {}, k), h("dd", {}, v)); }
+  return h("div", {class: "card status " + kind}, h("div", {class: "ic", "aria-hidden": "true"}, icon),
+    h("div", {style: "flex:1"}, h("h2", {}, title), dl, extra || null));
+}
+function usedCard(code, r) {
+  return statusCard("bad", "✕", "Already used", [["Code", code], ["Used", fmtDT(r.at)], ["Cashier", r.cashier || ""], ["Bill", money(r.bill_cents)], ["Discount given", money(r.discount_cents)], ["What to do", "Do not give the discount again."]]);
+}
+async function checkCode() {
+  const res = $("result"); res.replaceChildren();
+  const input = $("code").value;
+  if (!input.trim()) { res.append(statusCard("warn", "!", "Enter a code", [["", "Type or scan the coupon code first."]])); return; }
+  let r;
+  try { r = await api("/api/lookup", {code: input}); }
+  catch (e) { if (!(e instanceof AuthError)) res.append(statusCard("warn", "!", "Could not check", [["Problem", e.message], ["What to do", "Do not give the discount until the check works."]])); return; }
+  if (!r.found) { res.append(statusCard("bad", "✕", "Code not found", [["Tried", input.trim().toUpperCase()], ["What to do", "Check the characters and try again. Do not give the discount."]])); return; }
+  const code = r.code;
+  let names = [];
+  try { names = (await api("/api/cashiers")).cashiers || []; } catch (e) { if (e instanceof AuthError) return; }
+  if (r.state === "used") { res.append(usedCard(code, r.redemption)); return; }
+  if (r.state === "expired") { res.append(statusCard("bad", "✕", "Coupon expired", [["Code", code], ["Expired", r.expiry], ["What to do", "Do not give the discount."]])); return; }
+  if (r.state === "notyet") { res.append(statusCard("warn", "!", "Not active yet", [["Code", code], ["Starts", r.start]])); return; }
+  const lines = [["Code", code], ["Offer", r.percent + "% off the bill"], ["Valid until", r.expiry], ["Rules", r.terms]];
+  if (r.recipient) lines.splice(1, 0, ["Given to", r.recipient]);
+  const bill = h("input", {id: "bill", inputmode: "decimal", placeholder: "0.00", "aria-label": "Bill total before discount"});
+  const cashierList = h("datalist", {id: "cashiers"});
+  JSON.parse(lsGet("vale20_cashiers") || "[]").forEach(c => cashierList.append(h("option", {value: c})));
+  const last = lsGet("vale20_last_cashier") || "";
+  const cashier = names.length
+    ? h("select", {id: "cashier", "aria-label": "Cashier name"}, h("option", {value: ""}, "Choose your name"), ...names.map(n => h("option", {value: n, selected: n.toLowerCase() === last.toLowerCase()}, n)))
+    : h("input", {id: "cashier", list: "cashiers", placeholder: "Your name", value: last, "aria-label": "Cashier name"});
+  const note = h("input", {id: "note", placeholder: "Optional note"});
+  const out = h("div", {class: "sub", style: "margin-top:14px"});
+  const err = h("div", {class: "err"});
+  const btn = h("button", {class: "btn", id: "redeemBtn"}, "Redeem coupon");
+  const key = uid();   // same key for retries and double taps of this one redemption
+  const update = () => {
+    const c = parseMoneyToCents(bill.value);
+    out.replaceChildren();
+    if (c == null) { out.append("Enter the bill total before discount."); return; }
+    const d = discountCents(c);
+    out.append(h("div", {class: "sub"}, "Enter this discount on the till"), h("div", {class: "amount"}, money(d)), h("div", {}, "Customer pays " + money(c - d)));
+  };
+  bill.addEventListener("input", update); update();
+  btn.addEventListener("click", async () => {
+    err.textContent = "";
+    const c = parseMoneyToCents(bill.value), by = cashier.value.trim();
+    if (c == null) { err.textContent = "Enter the bill total, for example 24.50."; bill.focus(); return; }
+    if (!by) { err.textContent = names.length ? "Choose your name from the list." : "Enter your name so the redemption is recorded."; cashier.focus(); return; }
+    btn.disabled = true;
+    try {
+      const rr = await api("/api/redeem", {code, bill_cents: c, cashier: by, note: note.value.trim(), idempotency_key: key});
+      if (rr.ok) {
+        lsSet("vale20_last_cashier", by);
+        const list = new Set(JSON.parse(lsGet("vale20_cashiers") || "[]")); list.add(by); lsSet("vale20_cashiers", JSON.stringify([...list].slice(-12)));
+        showSuccess(code, rr.redemption);
+      } else if (rr.reason === "used") { res.replaceChildren(usedCard(code, rr.redemption)); }
+      else { err.textContent = {expired: "This coupon has expired.", notyet: "This coupon is not active yet.", notfound: "Code not found."}[rr.reason] || "Could not redeem."; btn.disabled = false; }
+    } catch (e) {
+      if (e instanceof AuthError) return;
+      err.textContent = "Could not save: " + e.message + " Do not give the discount until this works."; btn.disabled = false;
+    }
+  });
+  const form = h("div", {style: "margin-top:16px"},
+    !r.sent ? h("div", {class: "banner warn"}, "This code is not marked as given out. Only accept it if you are sure it came from the cafe.") : null,
+    h("div", {class: "row"}, h("div", {}, h("label", {for: "bill"}, "Bill total before discount ($)"), bill), h("div", {}, h("label", {for: "cashier"}, "Cashier"), cashier, cashierList)),
+    h("div", {style: "margin-top:12px"}, h("label", {for: "note"}, "Note"), note), out, err, h("div", {style: "margin-top:14px"}, btn));
+  res.append(statusCard("ok", "✓", "Valid: " + r.percent + "% off", lines, form));
+  setTimeout(() => bill.focus(), 0);
+}
+function showSuccess(code, d) {
+  const res = $("result"); res.replaceChildren();
+  const next = h("button", {class: "btn", onclick: () => { res.replaceChildren(); $("code").value = ""; $("code").focus(); }}, "Next customer");
+  res.append(statusCard("ok", "✓", "Redeemed", [["Code", code], ["Bill", money(d.bill_cents)], ["Cashier", d.cashier]],
+    h("div", {style: "margin-top:12px"}, h("div", {class: "sub"}, "Enter this discount on the till now"), h("div", {class: "amount"}, money(d.discount_cents)), h("div", {}, "Customer pays " + money(d.bill_cents - d.discount_cents)), h("div", {style: "margin-top:16px"}, next))));
+}
+$("checkBtn").addEventListener("click", checkCode);
+$("code").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); checkCode(); } });
+
+/* ---------- owner: codes ---------- */
+let coupons = [], filter = "all";
+const LABEL = {unsent: "Not given out", sent: "Given out", redeemed: "Redeemed"};
+async function loadCodes() {
+  try { coupons = (await api("/api/coupons")).coupons; } catch (e) { return; }
+  renderStats(); renderChips(); renderCodes();
+}
+function renderStats() {
+  const st = {unsent: 0, sent: 0, redeemed: 0}; let sum = 0;
+  coupons.forEach(c => { st[c.state]++; if (c.discount_cents) sum += c.discount_cents; });
+  const box = $("stats"); box.replaceChildren();
+  [["Not given out", st.unsent], ["Given out, unused", st.sent], ["Redeemed", st.redeemed], ["Discount given", money(sum)]].forEach(([l, v]) => box.append(h("div", {class: "stat"}, h("b", {}, v), h("span", {}, l))));
+}
+function renderChips() {
+  const box = $("chips"); box.replaceChildren();
+  [["all", "All"], ["unsent", "Not given out"], ["sent", "Given out"], ["redeemed", "Redeemed"]].forEach(([k, l]) => box.append(h("button", {class: "chip", "aria-pressed": String(filter === k), onclick: () => { filter = k; renderCodes(); renderChips(); }}, l)));
+}
+const selected = new Set();
+const FILTER_LABEL = {all: "All codes", unsent: "Not given out", sent: "Given out, unused", redeemed: "Redeemed"};
+function visibleCoupons() {
+  const q = $("search").value.trim().toUpperCase();
+  return coupons.filter(c => (filter === "all" || c.state === filter) && (!q || c.code.includes(q) || (c.recipient || "").toUpperCase().includes(q)));
+}
+function renderCodes() {
+  const body = $("codeTable").querySelector("tbody"); body.replaceChildren();
+  for (const code of [...selected]) if (!coupons.some(c => c.code === code && c.state !== "redeemed")) selected.delete(code);
+  const rows = visibleCoupons();
+  rows.forEach(c => {
+    const who = [c.recipient, c.channel, c.sent_date].filter(Boolean).join(" · ");
+    const cb = h("input", {type: "checkbox", "aria-label": "Select " + c.code, checked: selected.has(c.code), disabled: c.state === "redeemed",
+      onchange: e => { if (e.target.checked) selected.add(c.code); else selected.delete(c.code); updateBulk(); }});
+    body.append(h("tr", {}, h("td", {class: "selcol noPrint"}, cb), h("td", {class: "code"}, c.code), h("td", {}, h("span", {class: "tag " + c.state}, LABEL[c.state])), h("td", {}, who), h("td", {class: "noPrint"}, h("button", {class: "chip", onclick: () => editSent(c)}, "Edit"))));
+  });
+  const st = {unsent: 0, sent: 0, redeemed: 0}; coupons.forEach(c => st[c.state]++);
+  $("printHead").replaceChildren(h("div", {style: "font-size:20pt;font-weight:700"}, "Vale Community " + CONFIG.percent + " coupons"),
+    h("div", {}, FILTER_LABEL[filter] + " (" + rows.length + "). Printed " + todayStr() + ". Valid " + CONFIG.start + " to " + CONFIG.expiry + "."),
+    h("div", {}, st.unsent + " not given out, " + st.sent + " given out and unused, " + st.redeemed + " redeemed."));
+  updateBulk();
+}
+function updateBulk() {
+  const rows = visibleCoupons().filter(c => c.state !== "redeemed");
+  const all = $("selAll"); all.checked = rows.length > 0 && rows.every(c => selected.has(c.code));
+  all.indeterminate = !all.checked && rows.some(c => selected.has(c.code));
+  const bar = $("bulkBar"); bar.replaceChildren();
+  bar.classList.toggle("hide", selected.size === 0);
+  if (selected.size === 0) return;
+  bar.append(h("b", {}, selected.size + " selected"),
+    h("button", {class: "btn", style: "min-height:42px;padding:8px 18px", onclick: () => bulkSent(true)}, "Mark as given out"),
+    h("button", {class: "btn ghost", style: "min-height:42px;padding:8px 18px", onclick: () => bulkSent(false)}, "Mark as not given out"),
+    h("button", {class: "linkbtn", onclick: () => { selected.clear(); renderCodes(); }}, "Clear"));
+}
+$("selAll").addEventListener("change", e => {
+  visibleCoupons().filter(c => c.state !== "redeemed").forEach(c => { if (e.target.checked) selected.add(c.code); else selected.delete(c.code); });
+  renderCodes();
+});
+$("pickNext").addEventListener("click", () => {
+  const n = Math.max(1, Math.min(50, parseInt($("nextN").value, 10) || 10));
+  filter = "unsent"; $("search").value = ""; selected.clear();
+  coupons.filter(c => c.state === "unsent").slice(0, n).forEach(c => selected.add(c.code));
+  renderChips(); renderCodes();
+});
+$("printBtn").addEventListener("click", () => { renderCodes(); window.print(); });
+function bulkSent(sent) {
+  const codes = [...selected];
+  const err = h("div", {class: "err"});
+  const send = async data => {
+    try { await api("/api/coupons/bulk", Object.assign({codes, sent}, data)); selected.clear(); closeModal(); loadCodes(); }
+    catch (e) { if (!(e instanceof AuthError)) err.textContent = "Could not save: " + e.message; }
+  };
+  if (!sent) {
+    modal(h("div", {}, h("h3", {style: "margin-top:0"}, "Mark " + codes.length + " as not given out?"), h("p", {class: "sub"}, "This clears the name, channel and date on each of them."), err,
+      h("div", {class: "row", style: "margin-top:16px"}, h("button", {class: "btn", onclick: () => send({})}, "Yes, mark as not given out"), h("button", {class: "btn ghost", onclick: closeModal}, "Cancel"))));
+    return;
+  }
+  const name = h("input", {placeholder: "Name or school (applies to all selected)"});
+  const chan = h("select", {}, ...["", "Email", "WhatsApp", "Text", "In person", "School", "Other"].map(o => h("option", {value: o}, o || "Choose")));
+  const date = h("input", {type: "date", value: todayStr()});
+  modal(h("div", {}, h("h3", {style: "margin-top:0"}, "Mark " + codes.length + " codes as given out"), h("p", {class: "sub"}, codes.slice(0, 3).join(", ") + (codes.length > 3 ? " and " + (codes.length - 3) + " more" : "")),
+    h("label", {}, "Given to"), name, h("div", {class: "row", style: "margin-top:12px"}, h("div", {}, h("label", {}, "How sent"), chan), h("div", {}, h("label", {}, "Date sent"), date)), err,
+    h("div", {class: "row", style: "margin-top:16px"}, h("button", {class: "btn", onclick: () => send({recipient: name.value.trim(), channel: chan.value, sent_date: date.value})}, "Save as given out"), h("button", {class: "btn ghost", onclick: closeModal}, "Cancel"))));
+}
+$("search").addEventListener("input", renderCodes);
+function modal(content) { $("modalBox").replaceChildren(content); $("modal").classList.remove("hide"); }
+function closeModal() { $("modal").classList.add("hide"); $("modalBox").replaceChildren(); }
+function editSent(c) {
+  const name = h("input", {value: c.recipient || "", placeholder: "Name or school"});
+  const chan = h("select", {}, ...["", "Email", "WhatsApp", "Text", "In person", "School", "Other"].map(o => h("option", {value: o, selected: o === (c.channel || "")}, o || "Choose")));
+  const date = h("input", {type: "date", value: c.sent_date || todayStr()});
+  const err = h("div", {class: "err"});
+  const send = async data => { try { await api("/api/coupons/sent", Object.assign({code: c.code}, data)); closeModal(); loadCodes(); } catch (e) { if (!(e instanceof AuthError)) err.textContent = "Could not save: " + e.message; } };
+  modal(h("div", {}, h("h3", {style: "margin-top:0"}, c.code), h("label", {}, "Given to"), name, h("div", {class: "row", style: "margin-top:12px"}, h("div", {}, h("label", {}, "How sent"), chan), h("div", {}, h("label", {}, "Date sent"), date)), err,
+    h("div", {class: "row", style: "margin-top:16px"},
+      h("button", {class: "btn", onclick: () => send({sent: true, recipient: name.value.trim(), channel: chan.value, sent_date: date.value})}, "Save as given out"),
+      h("button", {class: "btn ghost", onclick: () => send({sent: false})}, "Mark as not given out"),
+      h("button", {class: "btn ghost", onclick: closeModal}, "Cancel"))));
+}
+
+/* ---------- owner: redeemed log ---------- */
+async function loadLog() {
+  let rows;
+  try { rows = (await api("/api/redemptions")).redemptions; } catch (e) { return; }
+  const body = $("logTable").querySelector("tbody"); body.replaceChildren();
+  rows.forEach(r => body.append(h("tr", {}, h("td", {}, fmtDT(r.at)), h("td", {class: "code"}, r.code), h("td", {}, r.cashier), h("td", {}, money(r.bill_cents)), h("td", {}, money(r.discount_cents)), h("td", {}, h("button", {class: "chip", onclick: () => undo(r)}, "Undo")))));
+  $("logEmpty").classList.toggle("hide", rows.length > 0);
+}
+function undo(r) {
+  const reason = h("input", {placeholder: "Why? For example: entered on the wrong bill"});
+  const by = h("input", {value: lsGet("vale20_last_cashier") || "", placeholder: "Your name"});
+  const err = h("div", {class: "err"});
+  const go = h("button", {class: "btn danger"}, "Undo redemption");
+  go.addEventListener("click", async () => {
+    if (!reason.value.trim() || !by.value.trim()) { err.textContent = "Enter your name and a reason."; return; }
+    try { await api("/api/redemptions/void", {id: r.id, by: by.value.trim(), reason: reason.value.trim()}); closeModal(); loadLog(); } catch (e) { if (!(e instanceof AuthError)) err.textContent = "Could not save: " + e.message; }
+  });
+  modal(h("div", {}, h("h3", {style: "margin-top:0"}, "Undo " + r.code), h("p", {class: "sub"}, "The code becomes usable again. The undo is kept in the record."), h("label", {}, "Your name"), by, h("label", {style: "margin-top:12px"}, "Reason"), reason, err, h("div", {class: "row", style: "margin-top:16px"}, go, h("button", {class: "btn ghost", onclick: closeModal}, "Cancel"))));
+}
+
+/* ---------- owner: export ---------- */
+async function downloadBackup() {
+  $("dlMsg").textContent = "";
+  try {
+    const res = await fetch("/api/backup.db", {headers: {"Authorization": "Bearer " + token}});
+    if (!res.ok) throw new Error("Server error");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(await res.blob()); a.download = "vale-" + todayStr() + ".db";
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    $("dlMsg").textContent = "Downloaded.";
+  } catch (e) { $("dlMsg").textContent = "Could not download: " + e.message; }
+}
+$("dlBackup").addEventListener("click", downloadBackup);
+$("saveCashiers").addEventListener("click", async () => {
+  const names = $("cashierBox").value.split("\n");
+  try { const r = await api("/api/cashiers", {cashiers: names}); $("cashierBox").value = r.cashiers.join("\n"); $("cashierMsg").textContent = r.cashiers.length ? "Saved. The Redeem screen now shows a dropdown." : "Saved. Staff can type any name."; }
+  catch (e) { if (!(e instanceof AuthError)) $("cashierMsg").textContent = "Could not save: " + e.message; }
+});
+$("changePin").addEventListener("click", async () => {
+  const msg = $("pinChangeMsg"); msg.className = ""; msg.textContent = "";
+  const bad = t => { msg.className = "err"; msg.textContent = t; };
+  const n1 = $("pinNew").value, n2 = $("pinNew2").value;
+  if (!$("pinCur").value) return bad("Enter your current owner PIN.");
+  if (n1.length < 4) return bad("The new PIN needs at least 4 characters.");
+  if (n1 !== n2) return bad("The two new PINs do not match.");
+  const which = $("pinWhich").value;
+  try {
+    const r = await api("/api/pins", {which, current_pin: $("pinCur").value, new_pin: n1});
+    token = r.token; lsSet("vale20_token", token);
+    ["pinCur", "pinNew", "pinNew2"].forEach(i => $(i).value = "");
+    msg.className = "okmsg"; msg.textContent = which === "staff" ? "Staff PIN changed. Staff devices will ask for the new PIN." : "Owner PIN changed. You stay signed in on this device.";
+  } catch (e) {
+    if (e instanceof AuthError) return;
+    bad({wrong_pin: "Your current owner PIN is not right.", pin_too_short: "The new PIN needs at least 4 characters, with no spaces at the ends.", pin_in_use: "Pick a PIN that is different from both current PINs."}[e.message] || ("Could not change: " + e.message));
+  }
+});
+async function loadExport() {
+  $("rules").textContent = CONFIG.percent + "% off the bill. Valid " + CONFIG.start + " to " + CONFIG.expiry + ". " + CONFIG.terms + " Apply the discount on the till with the reason Community 20%.";
+  try { $("csvBox").value = await api("/api/export.csv"); } catch (e) {}
+  try {
+    const b = await api("/api/backups");
+    $("backupInfo").textContent = b.backups.length
+      ? "Latest automatic backup: " + fmtDT(b.backups[0].at) + ". " + b.backups.length + " daily copies kept (up to " + b.keep + ")."
+      : "No automatic backup yet. The first one is made shortly after the server starts.";
+  } catch (e) {}
+  try { if (document.activeElement !== $("cashierBox")) $("cashierBox").value = (await api("/api/cashiers")).cashiers.join("\n"); } catch (e) {}
+}
+$("copyCsv").addEventListener("click", async () => {
+  await loadExport();
+  try { await navigator.clipboard.writeText($("csvBox").value); $("copyMsg").textContent = "Copied."; } catch (e) { $("copyMsg").textContent = "Could not copy automatically. Select the text below and copy it."; }
+});
+
+/* ---------- start ---------- */
+(async function init() {
+  try { CONFIG = Object.assign(CONFIG, await (await fetch("/api/config")).json()); $("pct").textContent = CONFIG.percent + "%"; } catch (e) {}
+  const t = lsGet("vale20_token"), r = t && roleFromToken(t);
+  if (t && r) {
+    token = t; role = r;
+    try { const me = await api("/api/me"); role = me.role; startApp(); } catch (e) { if (!(e instanceof AuthError)) startApp(); }
+  } else showLogin();
+})();
+</script>
+</body>
+</html>
