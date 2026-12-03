@@ -295,6 +295,12 @@ function startApp() {
   $("v-login").classList.add("hide"); $("app").classList.remove("hide");
   document.querySelectorAll(".ownerOnly").forEach(e => e.classList.toggle("hide", role !== "owner"));
   showTab("redeem");
+  const scanned = codeFromScan(location.hash.replace(/^#/, "#"));   // opened from a QR code: #VALE20-001-FWK
+  if (location.hash.length > 3 && scanned) {
+    $("code").value = scanned;
+    history.replaceState(null, "", location.pathname);
+    checkCode();
+  }
 }
 
 /* ---------- tabs ---------- */
@@ -320,9 +326,12 @@ function statusCard(kind, icon, title, lines, extra) {
 function usedCard(code, r) {
   return statusCard("bad", "✕", "Already used", [["Code", code], ["Used", fmtDT(r.at)], ["Cashier", r.cashier || ""], ["Bill", money(r.bill_cents)], ["Discount given", money(r.discount_cents)], ["What to do", "Do not give the discount again."]]);
 }
+// A scanner or phone camera may give the whole address (https://.../#VALE20-001-FWK). Keep only the code after the #.
+function codeFromScan(v) { const t = String(v || "").trim(), i = t.lastIndexOf("#"); return i >= 0 ? t.slice(i + 1).trim() : t; }
 async function checkCode() {
   const res = $("result"); res.replaceChildren();
-  const input = $("code").value;
+  const input = codeFromScan($("code").value);
+  $("code").value = input;
   if (!input.trim()) { res.append(statusCard("warn", "!", "Enter a code", [["", "Type or scan the coupon code first."]])); return; }
   let r;
   try { r = await api("/api/lookup", {code: input}); }
