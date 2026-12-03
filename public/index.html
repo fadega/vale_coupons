@@ -21,7 +21,11 @@ body{
   background-attachment:fixed; font-size:17px; line-height:1.45;
 }
 .wrap{max-width:900px;margin:0 auto;padding:18px 18px 60px}
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:22px 24px;min-height:170px;border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(90deg,#0a2a23 0%,#0a2a23 60%,rgba(10,42,35,.55) 80%,rgba(10,42,35,.1) 100%),url(/img/arches.jpg) right center/auto 100% no-repeat #0a2a23;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.title{text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.shop{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 0%;border-radius:14px;margin-bottom:16px;border:1px solid var(--line)}
+.addr{text-align:center;margin-top:12px;font-size:13px;letter-spacing:.08em;color:var(--muted)}
 .brand{display:flex;align-items:baseline;gap:12px}
 .brand .v{font-family:'Instrument Serif',Georgia,serif;font-size:56px;letter-spacing:.02em;line-height:1}
 .brand .s{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -75,7 +79,7 @@ td.code{font-weight:800;letter-spacing:.04em;white-space:nowrap}
 .hide{display:none!important}
 textarea{min-height:140px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
 .err{color:var(--bad);font-weight:700;margin-top:8px}
-@media (max-width:560px){input.big{font-size:22px;letter-spacing:.03em}.brand .v{font-size:44px}.kv{grid-template-columns:1fr}.amount{font-size:52px}}
+@media (max-width:560px){header{min-height:140px;background:linear-gradient(90deg,#0a2a23 0%,rgba(10,42,35,.7) 60%,rgba(10,42,35,.35) 100%),url(/img/arches.jpg) right center/auto 100% no-repeat #0a2a23}input.big{font-size:22px;letter-spacing:.03em}.brand .v{font-size:44px}.kv{grid-template-columns:1fr}.amount{font-size:52px}}
 
 .printOnly{display:none}
 td.selcol,th.selcol{width:34px;padding-right:0}
@@ -110,10 +114,12 @@ input.pin{font-size:28px;letter-spacing:.3em;text-align:center}
 
   <section id="v-login" class="hide">
     <div class="card login">
+      <img class="shop" src="/img/storefront.jpg" alt="Vale Italian Gelato and Cafe storefront" width="392" height="310">
       <label for="pin">Staff PIN</label>
       <input id="pin" class="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-describedby="pinMsg">
       <div style="margin-top:14px"><button id="loginBtn" class="btn" style="width:100%">Sign in</button></div>
       <div id="pinMsg" class="err" aria-live="polite"></div>
+      <div class="addr">12805 FORT ROAD NW, EDMONTON</div>
     </div>
   </section>
 

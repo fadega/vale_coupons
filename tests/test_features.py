@@ -152,6 +152,20 @@ class TestPinChange(Base):
         self.assertEqual(self.api.call("POST", "/api/pins", {"which": "staff", "current_pin": "2222", "new_pin": "5555"}, owner, ip="9.9.9.9")[0], 429)
 
 
+class TestImages(Base):
+    def test_images_served_and_safe(self):
+        import urllib.request
+        with urllib.request.urlopen(self.api.base + "/img/arches.jpg") as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers["Content-Type"], "image/jpeg")
+            self.assertIn("max-age", resp.headers["Cache-Control"])
+            self.assertTrue(resp.read().startswith(b"\xff\xd8"))
+        self.assertEqual(self.api.call("GET", "/img/nope.jpg", raw=True)[0], 404)
+        self.assertEqual(self.api.call("GET", "/img/../server.py", raw=True)[0], 404)
+        self.assertEqual(self.api.call("GET", "/img/%2e%2e/server.py", raw=True)[0], 404)
+        self.assertEqual(self.api.call("GET", "/img/a.txt", raw=True)[0], 404)
+
+
 class TestPage(Base):
     def test_settings_and_print_present(self):
         status, text, _ = self.api.call("GET", "/", raw=True)
